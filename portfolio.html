@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio | Dev Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --accent: #00ff88;
+    --accent2: #0088ff;
+    --text: #f0f0f8;
+    --muted: #888899;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 40px 60px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span {
+    font-weight: 600;
+    background: linear-gradient(135deg, #00ff88, #0088ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .role {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 540px;
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+  .cta-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  /* JOURNEY */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .journey-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .journey-card:hover { border-color: var(--border2); }
+  .journey-card.highlight { border-color: rgba(0,255,136,0.25); background: rgba(0,255,136,0.04); }
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .icon-support { background: rgba(0,136,255,0.12); color: #0088ff; }
+  .icon-dev { background: rgba(0,255,136,0.12); color: #00ff88; }
+  .journey-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .journey-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .arrow-row {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+  .skill-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .skill-pill:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .skill-pill .skill-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .skill-pill .skill-level {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .skill-pill.learning { border-color: rgba(0,136,255,0.3); }
+  .skill-pill.learning .skill-name { color: #4db8ff; }
+  .skill-pill.familiar { border-color: rgba(0,255,136,0.3); }
+  .skill-pill.familiar .skill-name { color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .project-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .project-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .tech-stack {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    color: var(--muted);
+  }
+  .add-project {
+    border: 1px dashed var(--border2);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 140px;
+    color: var(--muted);
+  }
+  .add-project .plus { font-size: 24px; color: var(--border2); }
+  .add-project span { font-size: 13px; font-family: var(--mono); }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .contact-card:hover { border-color: var(--border2); }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .contact-card p { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  footer span { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .hero, section { padding: 40px 20px; }
+    .journey-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+    .arrow-row { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">dev.portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">sobre</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projetos">projetos</a></li>
+    <li><a href="#contato">contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">● disponível para oportunidades</div>
+  <h1>Olá, eu sou<br><span>Dev Full Stack</span></h1>
+  <p class="role">Analista de Suporte → Programador Full Stack</p>
+  <p>Venho da área de suporte técnico e estou migrando para o desenvolvimento. Trago comigo a visão do usuário final, raciocínio lógico para resolução de problemas e agora estou construindo minhas habilidades no mundo do código.</p>
+  <div class="cta-group">
+    <a href="#projetos" class="btn-primary">Ver projetos →</a>
+    <a href="#contato" class="btn-outline">Entrar em contato</a>
+  </div>
+</div>
+
+<!-- JORNADA -->
+<section id="sobre">
+  <div class="section-label">// 01. jornada</div>
+  <h2 class="section-title">De suporte a desenvolvedor</h2>
+  <div class="journey-grid">
+    <div class="journey-card">
+      <div class="card-icon icon-support">⚙</div>
+      <h3>Analista de Suporte Técnico</h3>
+      <p>Experiência em resolução de problemas, atendimento ao cliente, diagnóstico técnico e comunicação clara. Aprendi a pensar sob pressão e entender as dores reais do usuário.</p>
+    </div>
+    <div class="arrow-row">
+      <span>──────</span>
+      <span style="color: var(--accent); font-size: 20px;">→</span>
+      <span>──────</span>
+    </div>
+    <div class="journey-card highlight">
+      <div class="card-icon icon-dev">⟨/⟩</div>
+      <h3>Desenvolvedor Full Stack</h3>
+      <p>Agora construindo soluções do zero. Minha experiência em suporte me dá uma perspectiva única: sei o que os usuários precisam e posso criar software que realmente resolve problemas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 02. habilidades</div>
+  <h2 class="section-title">Stack em construção</h2>
+  <div class="skills-grid">
+    <div class="skill-pill familiar">
+      <span class="skill-name">Python</span>
+      <span class="skill-level">noção base</span>
+    </div>
+    <div class="skill-pill learning">
+      <span class="skill-name">HTML</span>
+      <span class="skill-level">estudando</span>
+    </div>
+    <div class="skill-pill learning">
+      <span class="skill-name">CSS</span>
+      <span class="skill-level">estudando</span>
+    </div>
+    <div class="skill-pill learning">
+      <span class="skill-name">JavaScript</span>
+      <span class="skill-level">próximo passo</span>
+    </div>
+    <div class="skill-pill">
+      <span class="skill-name">Git</span>
+      <span class="skill-level">aprendendo</span>
+    </div>
+    <div class="skill-pill">
+      <span class="skill-name">React</span>
+      <span class="skill-level">no roadmap</span>
+    </div>
+    <div class="skill-pill">
+      <span class="skill-name">Node.js</span>
+      <span class="skill-level">no roadmap</span>
+    </div>
+    <div class="skill-pill">
+      <span class="skill-name">SQL</span>
+      <span class="skill-level">no roadmap</span>
+    </div>
+  </div>
+  <p style="margin-top: 20px; font-size: 13px; color: var(--muted); font-family: var(--mono);">
+    <span style="color: var(--accent)">■</span> familiar &nbsp;
+    <span style="color: #4db8ff">■</span> estudando &nbsp;
+    <span style="color: rgba(255,255,255,0.15)">■</span> no roadmap
+  </p>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-label">// 03. projetos</div>
+  <h2 class="section-title">O que estou construindo</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="tag">projeto 01</span>
+      <h3>Seu Projeto Aqui</h3>
+      <p>Descreva seu projeto — um script Python, uma página HTML, qualquer coisa que você criou. O que importa é mostrar evolução e aprendizado contínuo.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span>
+      </div>
+    </div>
+    <div class="add-project">
+      <span class="plus">+</span>
+      <span>adicione mais projetos aqui</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-label">// 04. contato</div>
+  <h2 class="section-title">Vamos conversar</h2>
+  <div class="contact-grid">
+    <a href="https://linkedin.com/in/seu-perfil" class="contact-card" target="_blank">
+      <div class="contact-icon" style="background: rgba(0,119,181,0.12); font-size: 20px; color: #0a66c2; font-weight: 700;">in</div>
+      <div>
+        <h4>LinkedIn</h4>
+        <p>seu-perfil-aqui</p>
+      </div>
+    </a>
+    <a href="https://github.com/seu-usuario" class="contact-card" target="_blank">
+      <div class="contact-icon" style="background: rgba(255,255,255,0.06); font-size: 20px;">⌂</div>
+      <div>
+        <h4>GitHub</h4>
+        <p>github.com/seu-usuario</p>
+      </div>
+    </a>
+    <a href="mailto:seuemail@gmail.com" class="contact-card" style="grid-column: 1 / -1;">
+      <div class="contact-icon" style="background: rgba(0,255,136,0.1); color: var(--accent); font-size: 18px;">@</div>
+      <div>
+        <h4>Email</h4>
+        <p>gabrielvianaribeirocosta7@gmail.com</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  feito com dedicação por <span>Gabriel Viana</span> · em transição de carreira · 2025
+</footer>
+
+</body>
+</html>
